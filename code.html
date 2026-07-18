@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Error</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Consolas,monospace;
+}
+
+body{
+
+background:#0b0f16;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+
+}
+
+.error{
+
+background:#111827;
+padding:40px;
+border-radius:18px;
+width:700px;
+box-shadow:0 0 40px rgba(0,180,255,.3);
+
+animation:pop .6s ease;
+
+}
+
+h1{
+
+color:#ff5555;
+font-size:34px;
+margin-bottom:20px;
+
+}
+
+p{
+
+margin:15px 0;
+color:#ddd;
+
+}
+
+.code{
+
+margin-top:20px;
+background:#0d1117;
+padding:20px;
+border-radius:10px;
+color:#00ff99;
+line-height:2;
+
+}
+
+button{
+
+margin-top:30px;
+padding:15px 40px;
+border:none;
+border-radius:50px;
+background:#00bfff;
+color:white;
+cursor:pointer;
+font-size:18px;
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+@keyframes pop{
+
+from{
+
+opacity:0;
+transform:scale(.8);
+
+}
+
+to{
+
+opacity:1;
+transform:scale(1);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="error">
+
+<h1>⚠ Build Failed</h1>
+
+<p>The application could not compile because of an unexpected error.</p>
+
+<div class="code">
+
+ERROR in ./src/app.js<br><br>
+
+Unexpected token ')' at line 28<br>
+
+Missing ';' before return statement<br>
+
+Cannot read properties of undefined<br>
+
+Build failed with 3 errors.
+
+</div>
+
+<button onclick="fixError()">
+
+Fix Error
+
+</button>
+
+</div>
+
+<script>
+
+function fixError(){
+
+document.querySelector(".code").innerHTML=`
+
+Compiling...
+
+<br><br>
+
+✔ Syntax Fixed
+
+<br>
+
+✔ Missing Semicolon Added
+
+<br>
+
+✔ Build Successful
+
+<br><br>
+
+Launching Application...
+
+`;
+
+setTimeout(()=>{
+
+window.location.href="index.html";
+
+},2500);
+
+}
+
+</script>
+
+</body>
+
+</html>
